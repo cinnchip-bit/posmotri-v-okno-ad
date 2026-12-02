@@ -1,0 +1,342 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Размер включает содержимое, padding (внутренний отступ) и border (рамку). */
+}
+
+/* Сброс стандартных отступов и маркеров списка */
+h1,
+h2,
+p,
+ul,
+li,
+fieldset {
+  margin: 0; /* Внешний отступ. */
+  padding: 0; /* Внутренний отступ. */
+}
+
+ul {
+  list-style: none;
+}
+
+html {
+  block-size: 100%;
+}
+
+/* Flexbox — одномерная система расположения элементов в ряд или столбец.
+   Grid — двумерная система (строки и столбцы); в этом файле не используется.
+   Главная ось задаётся flex-direction (по умолчанию row), поперечная перпендикулярна ей. */
+.page {
+  display: flex;
+  justify-content: center; /* Распределение по главной оси: здесь горизонтально. */
+  align-items: center; /* Выравнивание всех элементов по поперечной оси: здесь вертикально. */
+  inline-size: 1200px; /* Логический размер вдоль строки текста (обычно ширина). */
+  block-size: 100%; /* Размер поперёк строки текста (обычно высота). */
+  margin: auto; /* Браузер рассчитывает внешние отступы автоматически. */
+  color: #fff;
+  font-family: 'Fira Sans Condensed', sans-serif;
+  font-size: 18px;
+  background-color: #1b1919;
+}
+
+.button {
+  color: #fff;
+  background-color: transparent;
+  border: 1px solid #fff;
+  font-family: 'Fira Sans Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* Основные блоки: видео слева, список справа */
+.content {
+  display: flex;
+  align-items: flex-end; /* Прижимаем обе секции к нижнему краю. */
+  width: 1140px;
+  height: 534px;
+  gap: 30px; /* Промежуток между элементами. */
+}
+
+.content__details {
+  display: flex;
+  flex-direction: column; /* Главная ось внутри секции теперь вертикальная. */
+  align-self: stretch; /* Один элемент растягивается по поперечной оси родителя. */
+  flex-grow: 1; /* Коэффициент увеличения: занимает свободное место вдоль оси родителя. */
+  gap: 30px;
+}
+
+/* Прокручиваемый список видео */
+.content__list-container {
+  display: flex;
+  flex-direction: column;
+  height: 298px;
+  flex-shrink: 0; /* Запрещаем блоку уменьшаться при нехватке места. */
+  overflow-y: auto; /* Вертикальная прокрутка, только если содержимое не помещается. */
+  gap: 30px;
+  position: relative; /* Сохраняет место блока и служит ориентиром для absolute внутри. */
+}
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.content__accent {
+  color: #545050;
+}
+
+/* Обрезка длинного заголовка и описания */
+.content__video-card-title {
+  max-width: 200px;
+  font-family: Oswald, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap; /* Не переносим текст. */
+  overflow: hidden; /* Скрываем то, что не помещается. */
+  text-overflow: ellipsis; /* Показываем многоточие вместо обрезанного текста. */
+}
+
+.content__video-card-description {
+  line-height: 0.9;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; /* Ограничение текста двумя строками (с display: -webkit-box). */
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Видео и форма поиска */
+.result {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 711px;
+  height: 456px;
+  gap: 16px;
+}
+
+.search-form {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between; /* Свободное место между элементами, без добавочных отступов по краям. */
+  width: 711px;
+  height: 54px;
+}
+
+.search-form__checkbox-list {
+  display: flex;
+  gap: 15px;
+}
+
+.search-form__fieldset {
+  border: none;
+}
+
+.search-form__label {
+  display: flex;
+  align-items: center;
+  width: fit-content; /* Ширина по содержимому с учётом доступного места. */
+  gap: 5px;
+}
+
+.search-form__fieldset-title {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+/* Поле ввода города */
+.search-form__textfield {
+  width: 225px;
+  height: 27px;
+  font-family: 'Fira Sans Condensed', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  appearance: none; /* Убираем стандартное оформление поля браузером. */
+}
+
+/* Псевдоэлемент (::) — оформление отдельной части элемента; здесь подсказки в поле. */
+.search-form__textfield::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* Свой вид чекбокса: внешний квадрат и внутренняя белая отметка. */
+.search-form__pseudo-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #fff;
+  padding: 1px;
+}
+
+/* ::after — создаёт дополнительную область после содержимого. */
+.search-form__pseudo-checkbox::after {
+  content: ""; /* Пустое содержимое, чтобы псевдоэлемент появился. */
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  opacity: 0; /* Непрозрачность: 0 — невидимый, 1 — полностью видимый. */
+}
+
+/* Псевдокласс (:) выбирает элемент по состоянию или условию.
+   :checked — выбранный чекбокс; + — непосредственно следующий соседний элемент. */
+.search-form__checkbox:checked
++ .search-form__pseudo-checkbox::after {
+  opacity: 1;
+}
+
+.search-form__checkbox-list
+.search-form__label:hover
+.search-form__label-text {
+  text-decoration: underline;
+}
+
+/* :has() выбирает label, если внутри есть чекбокс с видимым фокусом. */
+.search-form__label:has(
+  .search-form__checkbox:focus-visible
+) {
+  outline: 1px solid #fff; /* Обводка снаружи, не занимает место в блочной модели. */
+  outline-offset: 2px; /* Расстояние от элемента до обводки. */
+}
+
+.search-form__submit-button {
+  width: 194px;
+  height: 34px;
+  align-self: flex-end;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Карточка видео и состояния ссылки */
+.content__video-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.content__video-card-thumbnail {
+  width: 194px;
+  height: 103px;
+  object-fit: cover; /* Заполняет блок картинкой или видео без искажения; края могут обрезаться. */
+}
+
+.content__card-link {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+}
+
+/* БЭМ: content — блок, card-link — элемент (__), current — модификатор (_) состояния. */
+.content__card-link_current,
+.content__card-link:active {
+  background-color: #545050;
+}
+
+.content__card-link:hover {
+  text-decoration: underline;
+}
+
+.content__card-link:focus {
+  outline: none;
+}
+
+.content__card-link:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
+
+.content__list-item {
+  padding-inline: 3px; /* Внутренние отступы вдоль строки текста, обычно слева и справа. */
+}
+
+.content__video-card-description-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0; /* Разрешает текстовому Flex-элементу сжиматься, чтобы текст обрезался. */
+  gap: 6px;
+}
+
+/* Контейнер видео и заполнение его области */
+.result__video-container {
+  width: 711px;
+  height: 386px;
+  position: relative;
+}
+
+.result__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+/* Псевдоэлементы полосы прокрутки: track — дорожка, thumb — подвижная часть. */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgb(217 217 217 / 10%);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d9d9d9;
+}
+
+/* Визуально скрываем элемент, сохраняя его для клавиатуры и экранного диктора. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%); /* Обрезаем видимую область элемента. */
+  white-space: nowrap;
+}
+
+.more-button {
+  width: 100%;
+}
+
+/* Псевдоклассы: hover — наведение, active — момент нажатия,
+   focus — получение фокуса, focus-visible — когда браузер показывает фокус (например, с Tab). */
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:active {
+  background-color: #545050;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+.button,
+.content__card-link,
+.search-form__label {
+  cursor: pointer;
+}
