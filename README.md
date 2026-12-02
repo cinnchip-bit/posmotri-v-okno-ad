@@ -1,1 +1,1 @@
-**Ссылка на репозиторий:** https://github.com/IDLMan/posmotri-v-okno-ad
+**Ссылка на репозиторий:** https://github.com/cinnchip-bit/posmotri-v-okno-ad
